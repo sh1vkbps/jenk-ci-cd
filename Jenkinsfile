@@ -20,8 +20,15 @@ pipeline {
                 }
             }
         }
-
-        stage('Verify Artifact') {
+        
+stage('Quality Gate') {
+    steps {
+        timeout(time: 2, unit: 'MINUTES') {
+            waitForQualityGate abortPipeline: true
+        }
+    }
+}
+       stage('Verify Artifact') {
             steps {
                 sh 'ls -lh target/*.war'
             }
