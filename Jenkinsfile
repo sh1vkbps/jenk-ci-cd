@@ -12,7 +12,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') {
+                withSonarQubeEnv() {
                     sh '''
                         mvn sonar:sonar \
                         -Dsonar.projectKey=jenk-ci-cd
