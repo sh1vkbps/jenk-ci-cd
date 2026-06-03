@@ -40,7 +40,7 @@ pipeline {
         stage('Upload to JFrog') {
             steps {
                 rtUpload(
-                    serverId: 'JFrog',
+                    serverId: 'Jfrog',
                     spec: '''
                     {
                       "files": [
