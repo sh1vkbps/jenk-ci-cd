@@ -20,39 +20,42 @@ pipeline {
                 }
             }
         }
-/*****        
-stage('Quality Gate') {
-    steps {
-        timeout(time: 2, unit: 'MINUTES') {
-            waitForQualityGate abortPipeline: true
+
+        /*
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 2, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
         }
-    }
-} 
-*****/
-       stage('Verify Artifact') {
+        */
+
+        stage('Verify Artifact') {
             steps {
                 sh 'ls -lh target/*.war'
             }
         }
+
+        stage('Upload to JFrog') {
+            steps {
+                rtUpload(
+                    serverId: 'JFrog',
+                    spec: '''
+                    {
+                      "files": [
+                        {
+                          "pattern": "target/*.war",
+                          "target": "sk/"
+                        }
+                      ]
+                    }
+                    '''
+                )
+            }
+        }
     }
 
-    stage('Upload to JFrog') {
-    steps {
-        rtUpload(
-            serverId: 'JFrog',
-            spec: '''
-            {
-              "files": [
-                {
-                  "pattern": "target/*.war",
-                  "target": "sk/"
-                }
-              ]
-            }
-            '''
-        )
-    }
-}
     post {
         success {
             archiveArtifacts artifacts: 'target/*.war'
