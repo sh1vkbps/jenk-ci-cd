@@ -21,16 +21,6 @@ pipeline {
             }
         }
 
-        /*
-        stage('Quality Gate') {
-            steps {
-                timeout(time: 2, unit: 'MINUTES') {
-                    waitForQualityGate abortPipeline: true
-                }
-            }
-        }
-        */
-
         stage('Verify Artifact') {
             steps {
                 sh 'ls -lh target/*.war'
@@ -52,6 +42,20 @@ pipeline {
                     }
                     '''
                 )
+            }
+        }
+
+        stage('Deploy to Tomcat') {
+            steps {
+                deploy adapters: [
+                    tomcat9(
+                        credentialsId: 'tomcat',
+                        path: '',
+                        url: 'http://13.200.222.143:8080'
+                    )
+                ],
+                contextPath: 'sonar-qube-war-example',
+                war: 'target/*.war'
             }
         }
     }
