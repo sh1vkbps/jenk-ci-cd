@@ -36,6 +36,23 @@ stage('Quality Gate') {
         }
     }
 
+    stage('Upload to JFrog') {
+    steps {
+        rtUpload(
+            serverId: 'JFrog',
+            spec: '''
+            {
+              "files": [
+                {
+                  "pattern": "target/*.war",
+                  "target": "sk/"
+                }
+              ]
+            }
+            '''
+        )
+    }
+}
     post {
         success {
             archiveArtifacts artifacts: 'target/*.war'
