@@ -10,22 +10,28 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        mvn sonar:sonar \
+                        -Dsonar.projectKey=jenk-ci-cd
+                    '''
+                }
+            }
+        }
+
         stage('Verify Artifact') {
             steps {
                 sh 'ls -lh target/*.war'
             }
         }
-
     }
 
     post {
         success {
             archiveArtifacts artifacts: 'target/*.war'
             echo 'WAR archived successfully'
-        }
-
-        failure {
-            echo 'Build failed'
         }
     }
 }
